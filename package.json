@@ -1,0 +1,14 @@
+{
+  "name": "login-registration-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simple and secure email login and registration web app with zero external dependencies.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/auth.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
