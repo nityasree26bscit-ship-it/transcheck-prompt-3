@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Transcheck Public Document Categories — browse birth certificates, marriage certificates, educational certificates, identity documents, and legal documents ready for certified translation." />
+  <title>Transcheck — Public Document Categories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#top" class="brand" aria-label="Transcheck Document Categories">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+              <path d="M6 3.5h8.5L19.5 8.5v11a1.5 1.5 0 0 1-1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5v-14A1.5 1.5 0 0 1 6 3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M14 3.5V9h5.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="m8.2 14.3 2.3 2.3 4.8-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Transcheck</span>
+            <span class="brand-tag">Document Categories</span>
+          </span>
+        </a>
+
+        <nav class="top-nav" aria-label="Primary navigation">
+          <a href="#categories" class="nav-link active">Categories</a>
+          <a href="#how-it-works" class="nav-link">How It Works</a>
+          <a href="#popular-docs" class="nav-link">Checklist</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <button id="theme-toggle" class="icon-btn" type="button" title="Toggle light/dark theme" aria-label="Toggle color theme">
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+            </svg>
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+          </button>
+          <button id="header-upload-btn" class="btn btn-primary btn-sm" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <span>Start Translation</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="page-main">
+      <!-- Hero Section -->
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-content">
+          <span class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Certified &amp; Embassy-Accepted Public Documents
+          </span>
+          <h1 id="page-title">Public Document Categories</h1>
+          <p class="hero-sub">
+            Select your document category below to see accepted formats, typical turnaround times, certification details, and instant translation options.
+          </p>
+
+          <!-- Search & Quick Filters -->
+          <div class="search-bar-wrap" role="search">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input
+              id="category-search"
+              type="search"
+              placeholder="Search birth certificate, passport, degree, affidavit, visa..."
+              autocomplete="off"
+              aria-label="Search document categories"
+            />
+            <button id="search-clear" class="search-clear hidden" type="button" aria-label="Clear search">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M18 6 6 18M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="filter-row" role="tablist" aria-label="Filter categories">
+            <button class="pill active" type="button" data-filter="all" role="tab" aria-selected="true">All Categories</button>
+            <button class="pill" type="button" data-filter="vital" role="tab" aria-selected="false">Vital Records</button>
+            <button class="pill" type="button" data-filter="education" role="tab" aria-selected="false">Academic</button>
+            <button class="pill" type="button" data-filter="identity" role="tab" aria-selected="false">Identity &amp; Travel</button>
+            <button class="pill" type="button" data-filter="legal" role="tab" aria-selected="false">Legal &amp; Official</button>
+          </div>
+        </div>
+
+        <aside class="hero-stats" aria-label="Service highlights">
+          <div class="stat-item">
+            <strong id="stat-count">8</strong>
+            <span>Document categories</span>
+          </div>
+          <div class="stat-item">
+            <strong>90+</strong>
+            <span>Languages supported</span>
+          </div>
+          <div class="stat-item">
+            <strong>24 hrs</strong>
+            <span>Standard certified ETA</span>
+          </div>
+          <div class="stat-item">
+            <strong>100%</strong>
+            <span>USCIS &amp; embassy ready</span>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Categories Grid -->
+      <section id="categories" class="section" aria-labelledby="categories-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="categories-heading">Browse by Category</h2>
+            <p class="section-sub" id="results-summary">Showing 8 public document categories with certified translation support.</p>
+          </div>
+          <div class="view-toggle" role="group" aria-label="View layout">
+            <button id="view-grid-btn" class="view-btn active" type="button" title="Grid view" aria-pressed="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            </button>
+            <button id="view-list-btn" class="view-btn" type="button" title="List view" aria-pressed="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="categories-grid" class="categories-grid"></div>
+        <div id="empty-state" class="empty-state hidden">
+          <p>No document categories matched your search. Try <strong>birth</strong>, <strong>marriage</strong>, <strong>degree</strong>, <strong>passport</strong>, or <strong>legal</strong>.</p>
+          <button id="reset-filters-btn" class="btn btn-secondary btn-sm" type="button">Reset Filters</button>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section id="how-it-works" class="section steps-section" aria-labelledby="steps-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="steps-heading">How Certified Translation Works</h2>
+            <p class="section-sub">Three simple steps from category selection to verified delivery.</p>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Pick a Category</h3>
+            <p>Choose birth, marriage, educational, identity, or legal documents so we match the right specialist.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Upload a Clear Copy</h3>
+            <p>Submit a PDF or sharp smartphone photo. All uploads are protected with AES-256 encryption.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Receive Certified File</h3>
+            <p>Download your formatted translation with a signed Certificate of Accuracy ready for official use.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Quick Document Preparation Checklist -->
+      <section id="popular-docs" class="section checklist-card" aria-labelledby="checklist-heading">
+        <div class="checklist-copy">
+          <h2 id="checklist-heading">Quick Submission Checklist</h2>
+          <p class="section-sub">Ensure faster approval on your very first upload.</p>
+          <ul class="checklist-items">
+            <li>Include <strong>all corners and edges</strong> of certificates, stamps, and seals.</li>
+            <li>Upload <strong>both sides</strong> of identity cards or endorsed certificates.</li>
+            <li>Confirm the <strong>exact spelling</strong> of full names matching your passport.</li>
+            <li>Mention if you need <strong>notarization or apostille</strong> for embassy filings.</li>
+          </ul>
+        </div>
+        <div class="checklist-action">
+          <div class="cta-box">
+            <strong>Need multiple categories translated together?</strong>
+            <p>Bundle birth, marriage, and educational records in one order and get priority coordinator review.</p>
+            <button id="bundle-btn" class="btn btn-primary btn-block" type="button">Request Multi-Document Quote</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span><strong>Transcheck</strong> · Certified Public Document Translation</span>
+        <span class="footer-meta">ISO 17100 Ready · AES-256 Encrypted · 24/7 Coordinator Support</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Category Detail & Quick Request Modal -->
+  <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title-group">
+          <span id="modal-icon" class="cat-icon blue" aria-hidden="true"></span>
+          <div>
+            <h2 id="modal-title">Category Details</h2>
+            <p id="modal-subtitle" class="section-sub"></p>
+          </div>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal aria-label="Close details">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p id="modal-desc" class="modal-desc"></p>
+
+        <div class="modal-meta-row">
+          <div class="meta-pill">
+            <span>Turnaround</span>
+            <strong id="modal-eta">24 hrs</strong>
+          </div>
+          <div class="meta-pill">
+            <span>Starting Rate</span>
+            <strong id="modal-price">$24/page</strong>
+          </div>
+          <div class="meta-pill">
+            <span>Certification</span>
+            <strong id="modal-cert">Included</strong>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="subhead">Accepted Document Types</h3>
+          <ul id="modal-examples" class="example-list"></ul>
+        </div>
+
+        <form id="quick-request-form" class="request-form">
+          <h3 class="subhead">Start a Translation Request</h3>
+          <div class="form-row-2">
+            <label class="field">
+              <span>From language</span>
+              <select id="req-from">
+                <option>English</option>
+                <option>Spanish</option>
+                <option>French</option>
+                <option>German</option>
+                <option>Arabic</option>
+                <option>Hindi</option>
+                <option>Mandarin</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>To language</span>
+              <select id="req-to">
+                <option selected>Spanish</option>
+                <option>English</option>
+                <option>French</option>
+                <option>German</option>
+                <option>Arabic</option>
+                <option>Hindi</option>
+                <option>Mandarin</option>
+              </select>
+            </label>
+          </div>
+          <div class="modal-actions">
+            <button class="btn btn-secondary" type="button" data-close-modal>Close</button>
+            <button class="btn btn-primary" type="submit">Proceed to Upload</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
