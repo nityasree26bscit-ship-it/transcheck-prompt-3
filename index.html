@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Transcheck home dashboard — document translation services, instant quotes, order tracking, and quality verification." />
+  <title>Transcheck — Document Translation Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-top">
+        <a href="#home" class="brand" data-nav="home" aria-label="Transcheck Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M6 3.5h8.5L19.5 8.5v11a1.5 1.5 0 0 1-1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5v-14A1.5 1.5 0 0 1 6 3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M14 3.5V9h5.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="m8.2 14.3 2.3 2.3 4.8-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Transcheck</span>
+            <span class="brand-tag">Translation Hub</span>
+          </span>
+        </a>
+
+        <button id="sidebar-close" class="icon-btn sidebar-close" type="button" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-cta">
+        <button id="sidebar-new-order" class="btn btn-primary btn-block" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          <span>New Translation</span>
+        </button>
+      </div>
+
+      <nav class="nav-group" aria-label="Main menu">
+        <span class="nav-label">Menu</span>
+        <button class="nav-item active" type="button" data-nav="home" aria-current="page">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          <span>Home</span>
+        </button>
+
+        <button class="nav-item" type="button" data-nav="services">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m5 8 6 6"/>
+            <path d="m4 14 6-6 2-3"/>
+            <path d="M2 5h12"/>
+            <path d="M7 2h1"/>
+            <path d="m22 22-5-10-5 10"/>
+            <path d="M14 18h6"/>
+          </svg>
+          <span>Services</span>
+          <span class="nav-pill">6</span>
+        </button>
+
+        <button class="nav-item" type="button" data-nav="documents">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+            <path d="M14 2v6h6"/>
+            <path d="M8 13h8M8 17h5"/>
+          </svg>
+          <span>My Documents</span>
+          <span id="nav-doc-count" class="nav-pill">6</span>
+        </button>
+
+        <button class="nav-item" type="button" data-nav="verify">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span>Quality Check</span>
+        </button>
+
+        <button class="nav-item" type="button" data-nav="glossary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+          </svg>
+          <span>Glossaries</span>
+        </button>
+      </nav>
+
+      <nav class="nav-group" aria-label="Account menu">
+        <span class="nav-label">Workspace</span>
+        <button class="nav-item" type="button" data-nav="billing">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="2"/>
+            <path d="M2 10h20"/>
+          </svg>
+          <span>Billing &amp; Pricing</span>
+        </button>
+
+        <button class="nav-item" type="button" data-nav="support">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <path d="M12 17h.01"/>
+          </svg>
+          <span>Help &amp; Support</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="trust-note">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <div>
+            <strong>ISO 17100 Ready</strong>
+            <span>AES-256 encrypted files</span>
+          </div>
+        </div>
+
+        <div class="user-card">
+          <div class="avatar" aria-hidden="true">NN</div>
+          <div class="user-meta">
+            <strong>Nithya Nair</strong>
+            <span>Personal Workspace</span>
+          </div>
+          <button id="btn-account-menu" class="icon-btn" type="button" title="Account settings" aria-label="Account settings">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-area">
+      <!-- Top Header with Global Search Bar & Clear Navigation Actions -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+
+          <!-- Search Bar -->
+          <div class="search-wrapper" role="search">
+            <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input
+              id="global-search"
+              type="search"
+              placeholder="Search documents, translation services, languages, or order ID..."
+              autocomplete="off"
+              aria-label="Search Transcheck"
+              aria-expanded="false"
+              aria-controls="search-results"
+            />
+            <button id="search-clear" class="search-clear hidden" type="button" aria-label="Clear search">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M18 6 6 18M6 6l12 12"/>
+              </svg>
+            </button>
+            <kbd class="search-kbd" aria-hidden="true">Ctrl K</kbd>
+
+            <!-- Live Search Results Dropdown -->
+            <div id="search-results" class="search-results hidden" role="listbox" aria-label="Search results"></div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="lang-select-wrap" title="Interface language">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/>
+            </svg>
+            <select id="ui-locale" aria-label="Interface language">
+              <option value="EN">EN</option>
+              <option value="ES">ES</option>
+              <option value="FR">FR</option>
+              <option value="DE">DE</option>
+            </select>
+          </div>
+
+          <div class="notif-wrap">
+            <button id="notif-btn" class="icon-btn" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notif-panel">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              <span id="notif-dot" class="notif-dot" aria-hidden="true"></span>
+            </button>
+            <div id="notif-panel" class="popover-panel hidden" role="dialog" aria-label="Notifications">
+              <div class="popover-head">
+                <strong>Notifications</strong>
+                <button id="mark-read-btn" class="link-btn" type="button">Mark all read</button>
+              </div>
+              <ul class="notif-list">
+                <li class="notif-item unread">
+                  <span class="notif-bullet success"></span>
+                  <div>
+                    <p><strong>Birth Certificate (ES → EN)</strong> passed final verification.</p>
+                    <time>18 minutes ago</time>
+                  </div>
+                </li>
+                <li class="notif-item unread">
+                  <span class="notif-bullet info"></span>
+                  <div>
+                    <p>Linguist assigned to <strong>Employment Contract</strong> (TC-4821).</p>
+                    <time>2 hours ago</time>
+                  </div>
+                </li>
+                <li class="notif-item">
+                  <span class="notif-bullet warn"></span>
+                  <div>
+                    <p>Ready for review: <strong>University Transcript</strong> draft.</p>
+                    <time>Yesterday, 6:15 PM</time>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <button id="theme-toggle" class="icon-btn" type="button" title="Toggle light/dark theme" aria-label="Toggle color theme">
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+            </svg>
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+          </button>
+
+          <button id="topbar-upload-btn" class="btn btn-primary btn-sm" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <span>Upload Document</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="content" id="main-content">
+        <!-- HOME VIEW -->
+        <section id="view-home" class="page-view active" aria-labelledby="welcome-title">
+          <!-- Welcome Banner & Primary Quick Navigation Actions -->
+          <div class="hero-card">
+            <div class="hero-copy">
+              <span class="eyebrow">
+                <span class="status-pulse" aria-hidden="true"></span>
+                90+ languages available · Average accuracy 99.6%
+              </span>
+              <h1 id="welcome-title">Welcome back, Nithya</h1>
+              <p class="hero-sub">
+                Start a new document translation, request certified copies, or monitor active verifications from one organised workspace.
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" type="button" data-action="open-order">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                  Upload Document
+                </button>
+                <button class="btn btn-secondary" type="button" data-action="open-order" data-service="certified">
+                  Request Certified Copy
+                </button>
+                <button class="btn btn-secondary" type="button" data-action="scroll-quote">
+                  Get Instant Quote
+                </button>
+                <button class="btn btn-ghost" type="button" data-action="open-track">
+                  Track Order ID
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-visual" aria-hidden="true">
+              <div class="mini-doc-card">
+                <div class="mini-doc-top">
+                  <span class="mini-badge">CERTIFIED</span>
+                  <span class="mini-pair">ES → EN</span>
+                </div>
+                <div class="mini-doc-lines">
+                  <span></span>
+                  <span class="short"></span>
+                  <span></span>
+                </div>
+                <div class="mini-doc-foot">
+                  <span class="mini-check">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    Verified
+                  </span>
+                  <span class="mini-score">99.8% match</span>
+                </div>
+              </div>
+              <div class="mini-stat-float">
+                <span class="float-label">Express Turnaround</span>
+                <strong>4–8 hours</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI Overview Cards -->
+          <div class="kpi-grid" aria-label="Workspace summary">
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Active Translations</span>
+                <span class="kpi-icon blue" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-active">3</div>
+              <div class="kpi-meta"><span class="trend-up">1 due today</span> · 2 in review</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Completed &amp; Verified</span>
+                <span class="kpi-icon teal" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-completed">24</div>
+              <div class="kpi-meta"><span class="trend-up">+6 this month</span> · 100% accepted</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Words Translated</span>
+                <span class="kpi-icon violet" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 7V4h16v3"/>
+                    <path d="M9 20h6"/>
+                    <path d="M12 4v16"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value">48,250</div>
+              <div class="kpi-meta">Across 5 language pairs</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Next Delivery</span>
+                <span class="kpi-icon amber" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value kpi-value-sm">Today, 4:00 PM</div>
+              <div class="kpi-meta">Order <strong>TC-4821</strong> · 80% done</div>
+            </article>
+          </div>
+
+          <!-- Document Translation Services Section -->
+          <section class="section-block" id="services-section" aria-labelledby="services-heading">
+            <div class="section-header">
+              <div>
+                <h2 id="services-heading">Document Translation Services</h2>
+                <p class="section-sub">Choose a service tailored to your document type, accuracy standard, and deadline.</p>
+              </div>
+              <div class="filter-pills" role="tablist" aria-label="Filter translation services">
+                <button class="pill active" type="button" data-service-filter="all" role="tab" aria-selected="true">All Services</button>
+                <button class="pill" type="button" data-service-filter="certified" role="tab" aria-selected="false">Certified</button>
+                <button class="pill" type="button" data-service-filter="legal" role="tab" aria-selected="false">Legal &amp; Visa</button>
+                <button class="pill" type="button" data-service-filter="technical" role="tab" aria-selected="false">Technical</button>
+                <button class="pill" type="button" data-service-filter="fast" role="tab" aria-selected="false">Fast Track</button>
+              </div>
+            </div>
+
+            <div id="services-grid" class="services-grid"></div>
+          </section>
+
+          <!-- Main Split Dashboard: Recent Documents + Important Options & Quick Quote -->
+          <div class="split-grid">
+            <!-- Left: Recent Documents Table -->
+            <section class="panel" aria-labelledby="recent-heading">
+              <div class="panel-header">
+                <div>
+                  <h2 id="recent-heading">Recent Documents</h2>
+                  <p class="panel-sub">Track progress, review drafts, and download verified files.</p>
+                </div>
+                <div class="tab-switch" role="tablist" aria-label="Filter documents by status">
+                  <button class="tab-btn active" type="button" data-doc-filter="all" role="tab" aria-selected="true">All</button>
+                  <button class="tab-btn" type="button" data-doc-filter="In Progress" role="tab" aria-selected="false">In Progress</button>
+                  <button class="tab-btn" type="button" data-doc-filter="In Review" role="tab" aria-selected="false">In Review</button>
+                  <button class="tab-btn" type="button" data-doc-filter="Completed" role="tab" aria-selected="false">Completed</button>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="doc-table">
+                  <thead>
+                    <tr>
+                      <th>Document</th>
+                      <th>Languages</th>
+                      <th>Service</th>
+                      <th>Status</th>
+                      <th class="align-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-docs-body"></tbody>
+                </table>
+              </div>
+
+              <div class="panel-footer">
+                <span class="muted-sm" id="docs-showing-label">Showing 5 recent documents</span>
+                <button class="link-btn" type="button" data-nav="documents">View all documents →</button>
+              </div>
+            </section>
+
+            <!-- Right Column: Quick Quote Estimator + Important Options -->
+            <div class="side-stack">
+              <!-- Quick Quote & Upload Card -->
+              <section class="panel" id="quote-panel" aria-labelledby="quote-heading">
+                <div class="panel-header compact">
+                  <div>
+                    <h2 id="quote-heading">Quick Upload &amp; Quote</h2>
+                    <p class="panel-sub">Instant estimate before you submit.</p>
+                  </div>
+                </div>
+
+                <label class="dropzone" id="quick-dropzone" for="quick-file-input">
+                  <input id="quick-file-input" type="file" accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg" hidden />
+                  <span class="dropzone-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="17 8 12 3 7 8"/>
+                      <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                  </span>
+                  <span class="dropzone-text" id="dropzone-label">
+                    <strong>Drop document here</strong> or browse
+                  </span>
+                  <span class="dropzone-hint">PDF, DOCX, JPG, PNG · Max 25 MB</span>
+                </label>
+
+                <form id="quote-form" class="quote-form">
+                  <div class="form-row-2">
+                    <label class="field">
+                      <span>From</span>
+                      <select id="q-from">
+                        <option>Spanish</option>
+                        <option selected>English</option>
+                        <option>French</option>
+                        <option>German</option>
+                        <option>Arabic</option>
+                        <option>Japanese</option>
+                        <option>Hindi</option>
+                        <option>Mandarin</option>
+                      </select>
+                    </label>
+                    <label class="field">
+                      <span>To</span>
+                      <select id="q-to">
+                        <option selected>Spanish</option>
+                        <option>English</option>
+                        <option>French</option>
+                        <option>German</option>
+                        <option>Arabic</option>
+                        <option>Japanese</option>
+                        <option>Hindi</option>
+                        <option>Mandarin</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <div class="form-row-2">
+                    <label class="field">
+                      <span>Service</span>
+                      <select id="q-service">
+                        <option value="24" data-eta="24 hrs">Certified ($24/pg)</option>
+                        <option value="18" data-eta="24–48 hrs">Standard ($18/pg)</option>
+                        <option value="28" data-eta="24–36 hrs">Legal Pack ($28/pg)</option>
+                        <option value="39" data-eta="4–8 hrs">Express Rush ($39/pg)</option>
+                      </select>
+                    </label>
+                    <label class="field">
+                      <span>Pages</span>
+                      <input id="q-pages" type="number" min="1" max="500" value="3" />
+                    </label>
+                  </div>
+
+                  <div class="estimate-box">
+                    <div>
+                      <span class="estimate-label">Estimated total</span>
+                      <strong id="q-total">$72.00</strong>
+                    </div>
+                    <div class="estimate-eta">
+                      <span class="estimate-label">Turnaround</span>
+                      <strong id="q-eta">24 hrs</strong>
+                    </div>
+                  </div>
+
+                  <button class="btn btn-primary btn-block" type="submit">Proceed to Translation</button>
+                </form>
+              </section>
+
+              <!-- Important Options Panel -->
+              <section class="panel" aria-labelledby="options-heading">
+                <div class="panel-header compact">
+                  <div>
+                    <h2 id="options-heading">Important Options</h2>
+                    <p class="panel-sub">Add-ons &amp; compliance controls.</p>
+                  </div>
+                </div>
+
+                <div class="options-list">
+                  <button class="option-row" type="button" data-option="Notarization & Apostille">
+                    <span class="opt-icon violet" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="8" r="6"/>
+                        <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+                      </svg>
+                    </span>
+                    <span class="opt-body">
+                      <strong>Notarization &amp; Apostille</strong>
+                      <span>Official stamp for embassy filings</span>
+                    </span>
+                    <span class="opt-tag">+$19</span>
+                  </button>
+
+                  <button class="option-row" type="button" data-option="Priority Courier Delivery">
+                    <span class="opt-icon blue" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="1" y="3" width="15" height="13"/>
+                        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                        <circle cx="5.5" cy="18.5" r="2.5"/>
+                        <circle cx="18.5" cy="18.5" r="2.5"/>
+                      </svg>
+                    </span>
+                    <span class="opt-body">
+                      <strong>Hard-Copy Delivery</strong>
+                      <span>Signed physical copies shipped worldwide</span>
+                    </span>
+                    <span class="opt-tag">Track</span>
+                  </button>
+
+                  <button class="option-row" type="button" data-option="Custom Glossary Matching" data-nav-shortcut="glossary">
+                    <span class="opt-icon teal" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+                      </svg>
+                    </span>
+                    <span class="opt-body">
+                      <strong>Glossary &amp; Term Memory</strong>
+                      <span>Consistent brand and legal wording</span>
+                    </span>
+                    <span class="opt-tag">Manage</span>
+                  </button>
+
+                  <button class="option-row" type="button" data-option="NDA & Confidentiality">
+                    <span class="opt-icon amber" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                      </svg>
+                    </span>
+                    <span class="opt-body">
+                      <strong>NDA &amp; Zero-Retention Mode</strong>
+                      <span>Auto-delete source files after 7 days</span>
+                    </span>
+                    <span class="opt-tag">Free</span>
+                  </button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- SERVICES VIEW -->
+        <section id="view-services" class="page-view" aria-labelledby="services-view-title">
+          <div class="view-header">
+            <div>
+              <h1 id="services-view-title">All Translation Services</h1>
+              <p class="section-sub">Compare accuracy guarantees, turnaround speeds, and pricing across all Transcheck services.</p>
+            </div>
+            <button class="btn btn-primary" type="button" data-action="open-order">+ Start New Order</button>
+          </div>
+          <div id="services-grid-full" class="services-grid"></div>
+        </section>
+
+        <!-- DOCUMENTS VIEW -->
+        <section id="view-documents" class="page-view" aria-labelledby="docs-view-title">
+          <div class="view-header">
+            <div>
+              <h1 id="docs-view-title">My Documents</h1>
+              <p class="section-sub">Search, filter, and download all submitted and verified documents.</p>
+            </div>
+            <button class="btn btn-primary" type="button" data-action="open-order">+ Upload Document</button>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <div class="tab-switch" role="tablist">
+                <button class="tab-btn active" type="button" data-all-doc-filter="all">All</button>
+                <button class="tab-btn" type="button" data-all-doc-filter="In Progress">In Progress</button>
+                <button class="tab-btn" type="button" data-all-doc-filter="In Review">In Review</button>
+                <button class="tab-btn" type="button" data-all-doc-filter="Completed">Completed</button>
+              </div>
+              <span class="muted-sm" id="all-docs-count">6 documents</span>
+            </div>
+            <div class="table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Document</th>
+                    <th>Languages</th>
+                    <th>Service</th>
+                    <th>Updated</th>
+                    <th>Status</th>
+                    <th class="align-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="all-docs-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- QUALITY CHECK VIEW -->
+        <section id="view-verify" class="page-view" aria-labelledby="verify-view-title">
+          <div class="view-header">
+            <div>
+              <h1 id="verify-view-title">Transcheck Quality Check</h1>
+              <p class="section-sub">Verify translation certificates or submit an existing draft for bilingual proofreading.</p>
+            </div>
+          </div>
+          <div class="verify-grid">
+            <div class="panel">
+              <h2>Verify a Certificate Code</h2>
+              <p class="panel-sub">Enter the unique Transcheck Certificate ID printed on your translated document.</p>
+              <form id="verify-form" class="inline-form">
+                <input id="verify-input" type="text" placeholder="e.g., TC-CERT-88412" aria-label="Certificate ID" />
+                <button class="btn btn-primary" type="submit">Verify</button>
+              </form>
+              <div id="verify-result" class="verify-result hidden" role="status"></div>
+            </div>
+            <div class="panel">
+              <h2>Bilingual Accuracy Check</h2>
+              <p class="panel-sub">Upload your source and translated files for terminology, grammar, and formatting verification.</p>
+              <ul class="check-list">
+                <li>Terminology &amp; glossary alignment score</li>
+                <li>Numbers, dates, names, and stamp audit</li>
+                <li>Native reviewer sign-off within 12–24 hours</li>
+              </ul>
+              <button class="btn btn-secondary" type="button" data-action="open-order" data-service="verify">Request Proofreading</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- GLOSSARY VIEW -->
+        <section id="view-glossary" class="page-view" aria-labelledby="glossary-view-title">
+          <div class="view-header">
+            <div>
+              <h1 id="glossary-view-title">Glossaries &amp; Translation Memory</h1>
+              <p class="section-sub">Keep official titles, legal phrases, and product names consistent across every document.</p>
+            </div>
+            <button class="btn btn-primary" type="button" id="add-term-btn">+ Add Term</button>
+          </div>
+          <div class="panel">
+            <div class="table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Source Term (EN)</th>
+                    <th>Approved Translation</th>
+                    <th>Language</th>
+                    <th>Category</th>
+                  </tr>
+                </thead>
+                <tbody id="glossary-body">
+                  <tr>
+                    <td><strong>Certificate of Accuracy</strong></td>
+                    <td>Certificado de Exactitud</td>
+                    <td><span class="lang-chip">ES</span></td>
+                    <td>Legal</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Non-Disclosure Agreement</strong></td>
+                    <td>Accord de confidentialité</td>
+                    <td><span class="lang-chip">FR</span></td>
+                    <td>Corporate</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Academic Transcript</strong></td>
+                    <td>Notenübersicht / Transkript</td>
+                    <td><span class="lang-chip">DE</span></td>
+                    <td>Academic</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Power of Attorney</strong></td>
+                    <td>Poder Notarial</td>
+                    <td><span class="lang-chip">ES</span></td>
+                    <td>Legal</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- BILLING VIEW -->
+        <section id="view-billing" class="page-view" aria-labelledby="billing-view-title">
+          <div class="view-header">
+            <div>
+              <h1 id="billing-view-title">Billing &amp; Pricing</h1>
+              <p class="section-sub">Transparent per-page and per-word rates with zero hidden certification fees.</p>
+            </div>
+          </div>
+          <div class="pricing-grid">
+            <article class="panel price-card">
+              <h3>Standard</h3>
+              <div class="price-big">$18<span>/page</span></div>
+              <p class="panel-sub">Ideal for business memos, resumes, and general documents.</p>
+              <ul class="check-list">
+                <li>Native human translator</li>
+                <li>24–48 hour delivery</li>
+                <li>Editable DOCX &amp; PDF</li>
+              </ul>
+              <button class="btn btn-secondary btn-block" type="button" data-action="open-order" data-service="standard">Select Standard</button>
+            </article>
+            <article class="panel price-card featured">
+              <span class="featured-badge">Most Popular</span>
+              <h3>Certified</h3>
+              <div class="price-big">$24<span>/page</span></div>
+              <p class="panel-sub">USCIS, embassy, court, and university-ready translations.</p>
+              <ul class="check-list">
+                <li>Signed Certificate of Accuracy</li>
+                <li>24-hour standard turnaround</li>
+                <li>Free minor revisions</li>
+              </ul>
+              <button class="btn btn-primary btn-block" type="button" data-action="open-order" data-service="certified">Select Certified</button>
+            </article>
+            <article class="panel price-card">
+              <h3>Express Rush</h3>
+              <div class="price-big">$39<span>/page</span></div>
+              <p class="panel-sub">Urgent priority queue for time-critical submissions.</p>
+              <ul class="check-list">
+                <li>4–8 hour priority delivery</li>
+                <li>Dedicated project coordinator</li>
+                <li>Certification included</li>
+              </ul>
+              <button class="btn btn-secondary btn-block" type="button" data-action="open-order" data-service="rush">Select Express</button>
+            </article>
+          </div>
+        </section>
+
+        <!-- SUPPORT VIEW -->
+        <section id="view-support" class="page-view" aria-labelledby="support-view-title">
+          <div class="view-header">
+            <div>
+              <h1 id="support-view-title">Help &amp; Support</h1>
+              <p class="section-sub">Our translation coordinators are available 24/7 for urgent orders and compliance questions.</p>
+            </div>
+          </div>
+          <div class="verify-grid">
+            <div class="panel">
+              <h2>Frequently Asked Questions</h2>
+              <details class="faq-item" open>
+                <summary>Are certified translations accepted by USCIS and embassies?</summary>
+                <p>Yes. Every certified order includes a signed and stamped Certificate of Accuracy meeting official immigration and government guidelines.</p>
+              </details>
+              <details class="faq-item">
+                <summary>How is my document privacy protected?</summary>
+                <p>All uploads are encrypted in transit and at rest with AES-256. Enable Zero-Retention Mode to automatically purge source files 7 days after completion.</p>
+              </details>
+              <details class="faq-item">
+                <summary>What file formats can I upload?</summary>
+                <p>You can upload PDF, DOC, DOCX, TXT, JPG, and PNG files up to 25 MB per document, including clear smartphone scans.</p>
+              </details>
+            </div>
+            <div class="panel">
+              <h2>Contact a Coordinator</h2>
+              <p class="panel-sub">Send us a quick note and we'll respond within 15 minutes.</p>
+              <form id="support-form" class="quote-form">
+                <label class="field">
+                  <span>Order ID (optional)</span>
+                  <input type="text" placeholder="TC-4821" />
+                </label>
+                <label class="field">
+                  <span>How can we help?</span>
+                  <textarea rows="4" placeholder="Describe your document or question..." required></textarea>
+                </label>
+                <button class="btn btn-primary btn-block" type="submit">Send Message</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- NEW TRANSLATION ORDER MODAL -->
+  <div id="order-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+    <div class="modal-backdrop" data-close-modal="order-modal"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="order-modal-title">New Translation Order</h2>
+          <p class="panel-sub">Submit your document and receive instant confirmation.</p>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="order-modal" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="order-form" class="modal-body">
+        <label class="field">
+          <span>Document title</span>
+          <input id="m-doc-name" type="text" placeholder="e.g., Passport Translation.pdf" required />
+        </label>
+        <div class="form-row-2">
+          <label class="field">
+            <span>Source language</span>
+            <select id="m-from">
+              <option>English</option>
+              <option>Spanish</option>
+              <option>French</option>
+              <option>German</option>
+              <option>Arabic</option>
+              <option>Hindi</option>
+              <option>Japanese</option>
+              <option>Mandarin</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Target language</span>
+            <select id="m-to">
+              <option>Spanish</option>
+              <option>English</option>
+              <option>French</option>
+              <option>German</option>
+              <option>Arabic</option>
+              <option>Hindi</option>
+              <option>Japanese</option>
+              <option>Mandarin</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row-2">
+          <label class="field">
+            <span>Translation service</span>
+            <select id="m-service">
+              <option value="certified">Certified Translation ($24/pg)</option>
+              <option value="standard">Standard Business ($18/pg)</option>
+              <option value="legal">Legal &amp; Immigration ($28/pg)</option>
+              <option value="technical">Technical &amp; Academic ($22/pg)</option>
+              <option value="verify">Proofreading &amp; Verify ($12/pg)</option>
+              <option value="rush">Express Rush ($39/pg)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Number of pages</span>
+            <input id="m-pages" type="number" min="1" max="500" value="2" />
+          </label>
+        </div>
+        <div class="checkbox-row">
+          <label class="check-opt">
+            <input id="m-notary" type="checkbox" />
+            <span>Add notarization (+$19)</span>
+          </label>
+          <label class="check-opt">
+            <input id="m-nda" type="checkbox" checked />
+            <span>Enable Zero-Retention NDA (Free)</span>
+          </label>
+        </div>
+        <div class="estimate-box">
+          <div>
+            <span class="estimate-label">Order total</span>
+            <strong id="m-total">$48.00</strong>
+          </div>
+          <div class="estimate-eta">
+            <span class="estimate-label">Estimated delivery</span>
+            <strong id="m-eta">24 hrs</strong>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" type="button" data-close-modal="order-modal">Cancel</button>
+          <button class="btn btn-primary" type="submit">Submit Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TRACK ORDER MODAL -->
+  <div id="track-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="track-modal-title">
+    <div class="modal-backdrop" data-close-modal="track-modal"></div>
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="track-modal-title">Track Translation Order</h2>
+          <p class="panel-sub">Try <code>TC-4821</code>, <code>TC-4819</code>, or <code>TC-4804</code>.</p>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="track-modal" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="track-form" class="inline-form">
+          <input id="track-input" type="text" placeholder="Enter order ID (e.g., TC-4821)" required />
+          <button class="btn btn-primary" type="submit">Track</button>
+        </form>
+        <div id="track-result" class="track-result hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
